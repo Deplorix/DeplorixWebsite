@@ -7,6 +7,7 @@ type Props = {
   tabletMinHeight?: string;
   rootMargin?: string;
   sectionId?: string;
+  staggerMs?: number;
 };
 
 const DeferredSection = ({
@@ -14,8 +15,9 @@ const DeferredSection = ({
   minHeight = "720px",
   mobileMinHeight,
   tabletMinHeight,
-  rootMargin = "700px 0px",
+  rootMargin = "1100px 0px",
   sectionId,
+  staggerMs,
 }: Props) => {
   const anchorRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -48,15 +50,27 @@ const DeferredSection = ({
     );
 
     observer.observe(anchor);
-    return () => observer.disconnect();
-  }, [ready, rootMargin]);
+
+    let idleTimer: number | undefined;
+    if (typeof staggerMs === "number") {
+      idleTimer = window.setTimeout(() => {
+        setReady(true);
+        observer.disconnect();
+      }, staggerMs);
+    }
+
+    return () => {
+      if (idleTimer !== undefined) window.clearTimeout(idleTimer);
+      observer.disconnect();
+    };
+  }, [ready, rootMargin, staggerMs]);
 
   return (
     <div
       ref={anchorRef}
       id={!ready ? sectionId : undefined}
       data-deferred-section={sectionId}
-      className={ready ? "deferred-section" : "deferred-section deferred-section-placeholder"}
+      className={ready ? "deferred-section deferred-section-enter" : "deferred-section deferred-section-placeholder"}
       style={ready ? undefined : placeholderStyle}
     >
       {ready ? <Suspense fallback={<div className="deferred-section-placeholder" style={suspenseFallbackStyle} aria-hidden="true" />}>{children}</Suspense> : null}

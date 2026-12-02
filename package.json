@@ -60,6 +60,7 @@
     "framer-motion": "^12.38.0",
     "input-otp": "^1.4.2",
     "jspdf": "^4.2.1",
+    "lenis": "^1.1.21",
     "lucide-react": "^0.462.0",
     "mongodb": "^7.8.0",
     "next-themes": "^0.3.0",

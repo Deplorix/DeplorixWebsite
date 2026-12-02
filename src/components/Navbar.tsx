@@ -181,14 +181,23 @@ const Navbar = () => {
       }
     };
 
+    let lastSyncTime = 0;
+    let settleTimer: number | null = null;
+
     const handleScroll = () => {
       if (isClickScrollingRef.current) return;
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(() => {
-          rafId = null;
-          syncActiveSection();
-        });
+      const now = performance.now();
+      if (now - lastSyncTime >= 110) {
+        lastSyncTime = now;
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(() => {
+            rafId = null;
+            syncActiveSection();
+          });
+        }
       }
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(syncActiveSection, 140);
     };
 
     // Run initial sync after elements render
@@ -197,6 +206,7 @@ const Navbar = () => {
 
     return () => {
       window.clearTimeout(initialTimer);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
       window.removeEventListener("scroll", handleScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
@@ -399,17 +409,12 @@ const Navbar = () => {
                   type="button"
                   onClick={() => handleNavClick(link.href, link.sectionId)}
                   aria-current={active ? "page" : undefined}
-                  className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
-                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${
+                    active
+                      ? "bg-secondary text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-0 rounded-full bg-secondary"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
                   <span className="relative">{link.label}</span>
                 </button>
               );

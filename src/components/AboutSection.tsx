@@ -23,7 +23,11 @@ const features = [
 const AboutSection = () => {
   return (
     <section id="solutions" className="section-padding relative overflow-hidden">
-      <div className="absolute right-[-12rem] top-24 h-80 w-80 rounded-full bg-brand/10 blur-3xl" aria-hidden />
+      <div
+        className="pointer-events-none absolute right-[-12rem] top-20 h-96 w-96 rounded-full"
+        style={{ background: "radial-gradient(circle, hsl(var(--brand) / 0.12) 0%, transparent 70%)" }}
+        aria-hidden
+      />
       <div className="site-container relative">
         <div className="grid items-center gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-24">
           <AnimatedSection>

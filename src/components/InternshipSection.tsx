@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, Briefcase, CheckCircle2, Code2, GitBranch, Presentation, Users } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 import { Button } from "@/components/ui/button";
-import InternshipEnrollmentDialog from "./InternshipEnrollmentDialog";
 import internshipImg from "@/assets/internship.jpg";
+
+const InternshipEnrollmentDialog = lazy(() => import("./InternshipEnrollmentDialog"));
 
 const journey = [
   {
@@ -72,6 +73,7 @@ const InternshipSection = () => {
                   alt="DeploriX interns collaborating on a product project"
                   className="aspect-[4/3] w-full rounded-[1.65rem] object-cover md:rounded-[2.1rem]"
                   loading="lazy"
+                  decoding="async"
                   width={1024}
                   height={768}
                 />
@@ -124,10 +126,14 @@ const InternshipSection = () => {
         </div>
       </div>
 
-      <InternshipEnrollmentDialog
-        open={dialogOpen}
-        onOpenChange={handleDialogChange}
-      />
+      {dialogOpen && (
+        <Suspense fallback={null}>
+          <InternshipEnrollmentDialog
+            open={dialogOpen}
+            onOpenChange={handleDialogChange}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

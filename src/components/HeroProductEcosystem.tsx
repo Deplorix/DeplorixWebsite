@@ -359,7 +359,7 @@ const HeroProductEcosystem = () => {
               <motion.div
                 animate={automaticMotion ? { y: [0, -9, 0] } : { y: 0 }}
                 transition={automaticMotion ? { duration: 5.5, repeat: Infinity, ease: "easeInOut" } : { duration: 0 }}
-                className="flex items-center gap-2 rounded-2xl border border-white/80 bg-card/90 p-2.5 pr-3.5 shadow-[var(--shadow-card)] backdrop-blur-xl"
+                className="flex items-center gap-2 rounded-2xl border border-white/80 bg-card/95 p-2.5 pr-3.5 shadow-[var(--shadow-card)]"
               >
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-soft text-brand">
                   <active.icon size={17} />
@@ -406,7 +406,7 @@ const HeroProductEcosystem = () => {
               <motion.div
                 animate={automaticMotion ? { y: [0, -6, 0] } : { y: 0 }}
                 transition={automaticMotion ? { duration: 6.4, delay: 0.8, repeat: Infinity, ease: "easeInOut" } : { duration: 0 }}
-                className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-card/90 px-3.5 py-3 shadow-[var(--shadow-card)] backdrop-blur-xl"
+                className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-card/95 px-3.5 py-3 shadow-[var(--shadow-card)]"
               >
                 <span className="grid h-8 w-8 place-items-center rounded-xl bg-brand-gradient text-white">
                   <Rocket size={15} />

@@ -4,10 +4,10 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LogoStrip from "./LogoStrip";
 import BrandXMark from "./BrandXMark";
+import HeroProductEcosystem from "./HeroProductEcosystem";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const StartProjectDialog = lazy(() => import("./StartProjectDialog"));
-const HeroProductEcosystem = lazy(() => import("./HeroProductEcosystem"));
 
 const HeroSection = () => {
   const [projectOpen, setProjectOpen] = useState(false);
@@ -16,7 +16,6 @@ const HeroSection = () => {
     <section className="relative isolate overflow-hidden border-b border-border/60 pt-28 md:pt-36">
       <div className="absolute inset-0 -z-20 bg-glow" aria-hidden />
       <div className="absolute inset-0 -z-10 bg-grid opacity-70" aria-hidden />
-      <div className="noise-overlay absolute inset-0 -z-10" aria-hidden />
       <BrandXMark className="absolute -right-40 top-8 -z-10 hidden w-[650px] opacity-[0.08] lg:block" />
 
       <div className="site-container px-5 pb-14 sm:px-6 md:px-10 md:pb-18 lg:px-16 lg:pb-22">
@@ -94,21 +93,12 @@ const HeroSection = () => {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, x: 34, scale: 0.96 }}
+            initial={{ opacity: 0, x: 24, scale: 0.98 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.18, ease }}
+            transition={{ duration: 0.75, delay: 0.12, ease }}
             className="relative flex min-h-[570px] items-center justify-center py-4 sm:min-h-[630px] lg:min-h-0 lg:justify-end lg:py-0"
           >
-            <Suspense
-              fallback={
-                <div
-                  className="h-[570px] w-full max-w-[660px] animate-pulse rounded-[2.75rem] border border-brand/10 bg-brand-soft/35 sm:h-[630px] lg:h-[590px]"
-                  aria-label="Loading product showcase"
-                />
-              }
-            >
-              <HeroProductEcosystem />
-            </Suspense>
+            <HeroProductEcosystem />
           </motion.div>
         </div>
 

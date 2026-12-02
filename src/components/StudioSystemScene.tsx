@@ -169,14 +169,22 @@ const StudioSystemScene = () => {
       </figcaption>
 
       <div className="absolute inset-0" aria-hidden="true">
-        <div className="absolute left-[8%] top-[13%] h-[58%] w-[68%] rounded-full bg-brand/20 blur-[76px]" />
-        <div className="absolute bottom-[7%] right-[3%] h-[42%] w-[45%] rounded-full bg-peach/35 blur-[72px]" />
-        <div className="absolute inset-x-[9%] bottom-[5%] h-[12%] rounded-[50%] bg-foreground/20 blur-2xl" />
+        <div
+          className="absolute left-[4%] top-[8%] h-[68%] w-[76%] rounded-full"
+          style={{ background: "radial-gradient(circle, hsl(var(--brand) / 0.22) 0%, transparent 68%)" }}
+        />
+        <div
+          className="absolute bottom-[3%] right-[0%] h-[52%] w-[55%] rounded-full"
+          style={{ background: "radial-gradient(circle, hsl(var(--peach) / 0.32) 0%, transparent 68%)" }}
+        />
+        <div
+          className="absolute inset-x-[9%] bottom-[4%] h-[14%] rounded-[50%]"
+          style={{ background: "radial-gradient(ellipse, hsl(var(--foreground) / 0.16) 0%, transparent 70%)" }}
+        />
       </div>
 
       <div
         className="absolute inset-x-1 bottom-5 top-5 transition-transform duration-300 ease-out group-hover/studio-scene:-translate-y-1.5 group-hover/studio-scene:scale-[1.018] sm:inset-x-5 sm:bottom-7 sm:top-7"
-        style={{ transformStyle: "preserve-3d" }}
         aria-hidden="true"
       >
         <motion.div
@@ -198,7 +206,6 @@ const StudioSystemScene = () => {
               ? { duration: hasFinePointer ? 8.5 : 10, repeat: Infinity, ease: "easeInOut" }
               : { duration: 0.25 }
           }
-          style={{ transformStyle: "preserve-3d" }}
         >
         <motion.div
           className="absolute inset-0 will-change-transform"
@@ -250,7 +257,6 @@ const StudioSystemScene = () => {
           }}
         >
           <div className="absolute inset-x-[12%] top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent" />
-          <div className="noise-overlay absolute inset-0 opacity-[0.06] mix-blend-screen" />
 
           <div className="relative flex h-14 items-center justify-between border-b border-white/[0.07] px-4 sm:h-[4.5rem] sm:px-6">
             <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
@@ -348,7 +354,10 @@ const StudioSystemScene = () => {
 
             <div className="grid min-w-0 grid-rows-[1.15fr_.85fr] gap-2 sm:gap-3">
               <div className="relative overflow-hidden rounded-[1.15rem] border border-white/[0.08] bg-white/[0.04] p-2 sm:rounded-[1.55rem] sm:p-3.5">
-                <div className="absolute -right-7 -top-7 h-20 w-20 rounded-full bg-brand/20 blur-2xl" />
+                <div
+                  className="pointer-events-none absolute -right-7 -top-7 h-24 w-24 rounded-full"
+                  style={{ background: "radial-gradient(circle, hsl(var(--brand) / 0.22) 0%, transparent 70%)" }}
+                />
                 <p className="relative text-[7px] font-extrabold uppercase tracking-[0.15em] text-white/35 sm:text-[9px]">
                   System health
                 </p>
@@ -438,7 +447,7 @@ const StudioSystemScene = () => {
           className="absolute -bottom-[1%] left-0 z-20 sm:-bottom-[2%] sm:left-[1%]"
           style={{ transform: "translateZ(106px)" }}
         >
-          <div className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-card/95 p-2.5 pr-3.5 shadow-[var(--shadow-card)] backdrop-blur-xl sm:gap-3.5 sm:rounded-[1.35rem] sm:p-3.5 sm:pr-5">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-white/80 bg-card/95 p-2.5 pr-3.5 shadow-[var(--shadow-card)] sm:gap-3.5 sm:rounded-[1.35rem] sm:p-3.5 sm:pr-5">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand sm:h-11 sm:w-11 sm:rounded-2xl">
               <PackageCheck size={18} strokeWidth={1.9} />
             </span>

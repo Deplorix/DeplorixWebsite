@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { Toaster as Sonner } from "@/components/ui/sonner";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import Index from "./pages/Index";
 
-const Index = lazy(() => import("./pages/Index"));
 const Explore = lazy(() => import("./pages/Explore"));
 const Learn = lazy(() => import("./pages/Learn"));
 const InternshipApply = lazy(() => import("./pages/InternshipApply"));
@@ -14,8 +16,25 @@ const CertificateVerification = lazy(() => import("./pages/CertificateVerificati
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const RouteLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-background">
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+  <div className="min-h-screen flex flex-col items-center justify-center bg-background px-6 animate-in fade-in duration-300">
+    <div
+      aria-hidden="true"
+      className="fixed inset-x-0 top-0 z-50 h-[3px] overflow-hidden bg-brand/15"
+    >
+      <div className="h-full w-1/2 rounded-full bg-brand-gradient animate-[shimmerProgress_1.2s_ease-in-out_infinite]" />
+    </div>
+    <div className="relative flex flex-col items-center gap-4">
+      <div className="relative grid h-14 w-14 place-items-center rounded-2xl border border-border/70 bg-card shadow-[var(--shadow-card)]">
+        <span className="font-display text-lg font-extrabold tracking-tight text-gradient">
+          DX
+        </span>
+        <span className="absolute -inset-1 rounded-[1.15rem] border border-brand/25 animate-pulse" />
+      </div>
+      <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase text-muted-foreground">
+        <span className="h-1.5 w-1.5 rounded-full bg-brand animate-ping" />
+        Loading DeploriX
+      </div>
+    </div>
   </div>
 );
 
@@ -59,7 +78,9 @@ const RouteScrollManager = () => {
 };
 
 const App = () => (
-  <BrowserRouter>
+  <MotionConfig reducedMotion="user">
+    <SmoothScrollProvider>
+      <BrowserRouter>
         <a
           href="#main-content"
           className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background shadow-lg transition-transform focus:translate-y-0"
@@ -90,8 +111,10 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
-    <Sonner />
-  </BrowserRouter>
+        <Sonner />
+      </BrowserRouter>
+    </SmoothScrollProvider>
+  </MotionConfig>
 );
 
 export default App;

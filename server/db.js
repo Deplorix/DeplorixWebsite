@@ -7,17 +7,18 @@ let client;
 let clientPromise;
 
 export async function getDb() {
-  const uri = process.env.MONGODB_URI;
-  const dbName = process.env.MONGODB_DB_NAME || "deplorix";
+  const uri = process.env.MONGODB_URI?.trim();
+  const dbName = process.env.MONGODB_DB_NAME?.trim() || "deplorix";
 
   if (!uri) {
     throw new Error("MONGODB_URI is not set in environment variables.");
   }
 
-  if (!client) {
+  if (!client || !clientPromise) {
     client = new MongoClient(uri, {
       maxPoolSize: 10,
-      serverSelectionTimeoutMS: 15000,
+      serverSelectionTimeoutMS: 8000,
+      connectTimeoutMS: 8000,
     });
     clientPromise = client.connect().catch(async (error) => {
       const failedClient = client;
@@ -28,8 +29,16 @@ export async function getDb() {
     });
   }
 
-  await clientPromise;
-  return client.db(dbName);
+  try {
+    const connectedClient = await clientPromise;
+    return connectedClient.db(dbName);
+  } catch (error) {
+    const failedClient = client;
+    client = undefined;
+    clientPromise = undefined;
+    await failedClient?.close().catch(() => undefined);
+    throw error;
+  }
 }
 
 /**
