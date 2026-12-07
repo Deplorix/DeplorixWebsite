@@ -89,12 +89,22 @@ const BATCH_OPTIONS = [
 
 const SKILL_PILLS = [
   "HTML/CSS/JS",
+  "TypeScript",
   "React",
+  "Next.js",
   "Node.js",
   "Java",
+  "Spring Boot",
   "Python",
+  "Pandas / NumPy",
   "SQL/MySQL",
   "MongoDB",
+  "Excel",
+  "Power BI",
+  "Tableau",
+  "AWS",
+  "Docker",
+  "Figma",
   "Git & GitHub",
 ];
 
@@ -151,6 +161,7 @@ export const InternshipEnrollmentDialog: React.FC<InternshipEnrollmentDialogProp
   const [track, setTrack] = useState("");
   const [batchDate, setBatchDate] = useState("");
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
+  const [customSkillInput, setCustomSkillInput] = useState("");
   const [profileUrl, setProfileUrl] = useState("");
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [declaration, setDeclaration] = useState(false);
@@ -195,6 +206,36 @@ export const InternshipEnrollmentDialog: React.FC<InternshipEnrollmentDialogProp
     setSelectedSkills((prev) =>
       prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill]
     );
+  };
+
+  const mergeSkillsWithInput = (currentSkills: string[], rawInput: string): string[] => {
+    const entries = rawInput
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+
+    if (entries.length === 0) return currentSkills;
+
+    const next = [...currentSkills];
+    for (const entry of entries) {
+      const presetMatch = SKILL_PILLS.find(
+        (preset) => preset.toLowerCase() === entry.toLowerCase()
+      );
+      const normalized = presetMatch ?? entry;
+      const alreadyExists = next.some(
+        (existing) => existing.toLowerCase() === normalized.toLowerCase()
+      );
+      if (!alreadyExists) {
+        next.push(normalized);
+      }
+    }
+    return next;
+  };
+
+  const handleAddCustomSkill = () => {
+    const updated = mergeSkillsWithInput(selectedSkills, customSkillInput);
+    setSelectedSkills(updated);
+    setCustomSkillInput("");
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -309,6 +350,12 @@ export const InternshipEnrollmentDialog: React.FC<InternshipEnrollmentDialogProp
     hours = hours % 12 || 12;
     const timestampStr = `${month}/${day}/${year} ${hours}:${minutes} ${ampm}`;
 
+    const mergedSkills = mergeSkillsWithInput(selectedSkills, customSkillInput);
+    if (customSkillInput.trim()) {
+      setSelectedSkills(mergedSkills);
+      setCustomSkillInput("");
+    }
+
     const resumeName = resumeFile?.name || (profileUrl.trim() ? "Profile Link Provided" : "None attached");
 
     const submissionPayload: SubmittedEnrollmentData = {
@@ -325,7 +372,7 @@ export const InternshipEnrollmentDialog: React.FC<InternshipEnrollmentDialogProp
       gradYear,
       track,
       batchDate,
-      skills: selectedSkills,
+      skills: mergedSkills,
       profileUrl: profileUrl.trim() || "Not provided",
       resumeName,
     };
@@ -341,14 +388,14 @@ export const InternshipEnrollmentDialog: React.FC<InternshipEnrollmentDialogProp
       gradYear,
       enrollmentType: "Direct Enrollment",
       domain: track,
-      notes: `DOB: ${dob} | Location: ${cityState.trim()} | Batch: ${batchDate} | Skills: ${selectedSkills.join(", ")} | Profile: ${profileUrl.trim() || "None"} | Resume: ${resumeName}`,
+      notes: `DOB: ${dob} | Location: ${cityState.trim()} | Batch: ${batchDate} | Skills: ${mergedSkills.join(", ")} | Profile: ${profileUrl.trim() || "None"} | Resume: ${resumeName}`,
       dob,
       cityState: cityState.trim(),
       degreeBranch: degreeBranch.trim(),
       currentSemester,
       track,
       batchDate,
-      skills: selectedSkills.join(", "),
+      skills: mergedSkills.join(", "),
       profileUrl: profileUrl.trim() || "Not provided",
       resumeName,
       createdAtMs: Date.now(),
@@ -409,6 +456,7 @@ export const InternshipEnrollmentDialog: React.FC<InternshipEnrollmentDialogProp
       setTrack("");
       setBatchDate("");
       setSelectedSkills([]);
+      setCustomSkillInput("");
       setProfileUrl("");
       setResumeFile(null);
       setDeclaration(false);
@@ -1612,6 +1660,56 @@ export const InternshipEnrollmentDialog: React.FC<InternshipEnrollmentDialogProp
                             </label>
                           );
                         })}
+                        {selectedSkills
+                          .filter((skill) => !SKILL_PILLS.includes(skill))
+                          .map((customSkill) => (
+                            <span
+                              key={customSkill}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border bg-brand-soft text-accent-foreground border-brand/50 text-xs font-medium shadow-xs"
+                            >
+                              {customSkill}
+                              <button
+                                type="button"
+                                onClick={() => handleSkillToggle(customSkill)}
+                                aria-label={`Remove ${customSkill}`}
+                                className="rounded-full p-0.5 hover:bg-brand/15 text-accent-foreground/80 hover:text-accent-foreground transition-colors"
+                              >
+                                <X size={12} />
+                              </button>
+                            </span>
+                          ))}
+                      </div>
+
+                      {/* Manual / Custom Skill Input */}
+                      <div className="mt-3">
+                        <label htmlFor="dx-custom-skill" className="block text-[11px] font-semibold text-muted-foreground mb-1.5">
+                          Other Skills (add manually, separate multiple with commas)
+                        </label>
+                        <div className="flex gap-2">
+                          <input
+                            id="dx-custom-skill"
+                            type="text"
+                            placeholder="e.g., C++, Tailwind CSS, Looker Studio, Machine Learning"
+                            value={customSkillInput}
+                            onChange={(e) => setCustomSkillInput(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                handleAddCustomSkill();
+                              }
+                            }}
+                            className="flex-1 px-3.5 py-2 rounded-xl border border-border bg-background text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
+                          />
+                          <button
+                            type="button"
+                            onClick={handleAddCustomSkill}
+                            disabled={!customSkillInput.trim()}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-brand/30 bg-brand-soft text-xs font-semibold text-accent-foreground hover:bg-brand/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                          >
+                            <Plus size={14} />
+                            Add Skill
+                          </button>
+                        </div>
                       </div>
                     </div>
 
