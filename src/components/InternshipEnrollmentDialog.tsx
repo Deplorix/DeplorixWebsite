@@ -2,6 +2,7 @@ import React, { useState, useId, useRef } from "react";
 import {
   AlertCircle,
   ArrowRight,
+  BarChart3,
   BookOpen,
   CheckCircle2,
   Cloud,
@@ -64,19 +65,25 @@ const TRACK_OPTIONS = [
     colorClass: "bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300",
   },
   {
+    id: "data-analytics",
+    title: "Data Analytics",
+    desc: "Excel, SQL, Power BI, Tableau & Business Insights",
+    icon: BarChart3,
+    colorClass: "bg-cyan-100 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-300",
+  },
+  {
     id: "uiux",
     title: "UI/UX Design & Product Prototyping",
     desc: "Figma, Design Systems, User Research & Interactive Wireframing",
     icon: Palette,
     colorClass: "bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-300",
-    fullWidth: true,
   },
 ];
 
 const BATCH_OPTIONS = [
-  "December 1, 2026 (Winter Fast-Track)",
-  "December 15, 2026 (Mid-December Batch)",
+  "December 21, 2026 (Winter Fast-Track)",
   "January 5, 2027 (New Year Cohort)",
+  "January 19, 2027 (Mid-January Batch)",
   "February 1, 2027 (Spring Cohort)",
 ];
 
@@ -1477,8 +1484,7 @@ export const InternshipEnrollmentDialog: React.FC<InternshipEnrollmentDialogProp
                           return (
                             <label
                               key={option.id}
-                              className={`relative flex items-start p-4 rounded-xl border cursor-pointer transition-all select-none ${option.fullWidth ? "sm:col-span-2" : ""
-                                } ${isSelected
+                              className={`relative flex items-start p-4 rounded-xl border cursor-pointer transition-all select-none ${isSelected
                                   ? "border-brand bg-brand-soft/60 ring-2 ring-brand/20 shadow-xs"
                                   : "border-border bg-background hover:border-brand/40 hover:bg-secondary/40"
                                 }`}
