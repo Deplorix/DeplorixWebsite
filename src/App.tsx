@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -37,6 +37,63 @@ const RouteLoader = () => (
     </div>
   </div>
 );
+
+interface RouteErrorBoundaryState {
+  hasError: boolean;
+}
+
+class RouteErrorBoundary extends Component<{ children: ReactNode }, RouteErrorBoundaryState> {
+  state: RouteErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): RouteErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, _info: ErrorInfo) {
+    const message = error?.message || "";
+    const isChunkError =
+      message.includes("Failed to fetch dynamically imported module") ||
+      message.includes("Importing a module script failed") ||
+      message.includes("ChunkLoadError");
+
+    if (isChunkError && typeof window !== "undefined") {
+      const reloadKey = "deplorix_chunk_reload";
+      if (!sessionStorage.getItem(reloadKey)) {
+        sessionStorage.setItem(reloadKey, "1");
+        window.location.reload();
+      }
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex flex-col items-center justify-center bg-background px-6 text-center">
+          <div className="max-w-md rounded-2xl border border-border/70 bg-card p-6 shadow-[var(--shadow-card)]">
+            <p className="font-display text-lg font-bold text-foreground">
+              Something went wrong loading this page
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              A new update may have been deployed. Reload to fetch the latest version.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                sessionStorage.removeItem("deplorix_chunk_reload");
+                window.location.reload();
+              }}
+              className="mt-5 inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:brightness-105"
+            >
+              Reload page
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
 
 const RouteScrollManager = () => {
   const { pathname, hash } = useLocation();
@@ -88,29 +145,31 @@ const App = () => (
           Skip to content
         </a>
         <RouteScrollManager />
-        <Suspense fallback={<RouteLoader />}>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/about" element={<Index />} />
-            <Route path="/services" element={<Index />} />
-            <Route path="/products" element={<Index />} />
-            <Route path="/contact" element={<Index />} />
-            <Route path="/internship" element={<Index />} />
-            <Route path="/internships" element={<Index />} />
-            <Route path="/internship/apply" element={<InternshipApply />} />
-            <Route path="/internships/apply" element={<InternshipApply />} />
-            <Route path="/intenship/apply" element={<InternshipApply />} />
-            <Route path="/explore" element={<Explore />} />
-            <Route path="/learn" element={<Learn />} />
-            <Route path="/work/:divisionId" element={<DivisionWork />} />
-            <Route path="/terms" element={<TermsAndConditions />} />
-            <Route path="/admin/login" element={<AdminAuth />} />
-            <Route path="/admin/certificates" element={<AdminCertificates />} />
-            <Route path="/verify/:certificateId" element={<CertificateVerification />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <RouteErrorBoundary>
+          <Suspense fallback={<RouteLoader />}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/about" element={<Index />} />
+              <Route path="/services" element={<Index />} />
+              <Route path="/products" element={<Index />} />
+              <Route path="/contact" element={<Index />} />
+              <Route path="/internship" element={<Index />} />
+              <Route path="/internships" element={<Index />} />
+              <Route path="/internship/apply" element={<InternshipApply />} />
+              <Route path="/internships/apply" element={<InternshipApply />} />
+              <Route path="/intenship/apply" element={<InternshipApply />} />
+              <Route path="/explore" element={<Explore />} />
+              <Route path="/learn" element={<Learn />} />
+              <Route path="/work/:divisionId" element={<DivisionWork />} />
+              <Route path="/terms" element={<TermsAndConditions />} />
+              <Route path="/admin/login" element={<AdminAuth />} />
+              <Route path="/admin/certificates" element={<AdminCertificates />} />
+              <Route path="/verify/:certificateId" element={<CertificateVerification />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </RouteErrorBoundary>
         <Sonner />
       </BrowserRouter>
     </SmoothScrollProvider>
