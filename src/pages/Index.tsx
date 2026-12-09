@@ -187,13 +187,13 @@ const PAGE_SEO: Record<
       "Apply for industry-ready engineering internships at DeploriX Technologies. Work on live products, get senior mentorship, and build verifiable proof for your tech career.",
     canonical: "https://deplorixtechnologies.site/internship",
     keywords:
-      "Software Internship, Deplorix Internship, Web Development Internship, Full Stack Internship, Java Internship, Python Data Science Internship, Data Analytics Internship, Bangalore Tech Internship",
+      "Software Internship, Deplorix Internship, Web Development Internship, Full Stack Internship, Java Internship, Python Data Science Internship, Data Analytics Internship, AI Machine Learning Internship, Embedded Systems IoT Internship, Bangalore Tech Internship",
     jsonLd: [
       {
         "@context": "https://schema.org",
         "@type": "EducationalOccupationalProgram",
         name: "DeploriX Industry-Ready Engineering Internship",
-        description: "Hands-on engineering internship working in live product squads across full-stack web, backend, data science, data analytics, cloud, and UI/UX.",
+        description: "Hands-on engineering internship working in live product squads across full-stack web, backend, data science, data analytics, AI & ML, embedded systems & IoT, cloud, and UI/UX.",
         provider: {
           "@type": "Organization",
           name: "DeploriX Technologies",
@@ -218,7 +218,7 @@ const PAGE_SEO: Record<
       "Apply for industry-ready engineering internships at DeploriX Technologies. Work on live products, get senior mentorship, and build verifiable proof for your tech career.",
     canonical: "https://deplorixtechnologies.site/internship",
     keywords:
-      "Software Internship, Deplorix Internship, Web Development Internship, Full Stack Internship, Java Internship, Python Data Science Internship, Data Analytics Internship, Bangalore Tech Internship",
+      "Software Internship, Deplorix Internship, Web Development Internship, Full Stack Internship, Java Internship, Python Data Science Internship, Data Analytics Internship, AI Machine Learning Internship, Embedded Systems IoT Internship, Bangalore Tech Internship",
     jsonLd: [
       {
         "@context": "https://schema.org",

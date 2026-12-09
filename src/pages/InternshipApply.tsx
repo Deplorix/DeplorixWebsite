@@ -12,7 +12,7 @@ const jsonLd = [
     "@type": "EducationalOccupationalProgram",
     name: "DeploriX Industry-Ready Engineering Internship",
     description:
-      "Hands-on engineering internship working in live product squads across full-stack web, backend, data science, data analytics, cloud, and UI/UX.",
+      "Hands-on engineering internship working in live product squads across full-stack web, backend, data science, data analytics, AI & ML, embedded systems & IoT, cloud, and UI/UX.",
     provider: {
       "@type": "Organization",
       name: "DeploriX Technologies",
